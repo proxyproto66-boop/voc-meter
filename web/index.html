@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VOC Meter - install</title>
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+<style>
+body{margin:0;background:#000;color:#fff;font:16px -apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:28px 20px}
+h1{margin:0 0 6px}.grey{color:#8e8e93}
+.card{background:#1c1c1e;border-radius:16px;padding:20px;margin:18px 0}
+table{border-collapse:collapse}td{padding:4px 14px 4px 0}
+code{background:#2c2c2e;padding:1px 6px;border-radius:6px}
+</style></head><body><main>
+<h1>VOC Meter</h1>
+<p class="grey">Printer-room air monitor with a Sensirion SGP40. Version __VERSION__.</p>
+
+<div class="card">
+<h2>Install on an ESP32</h2>
+<p>Plug the ESP32 in with USB, then click Install (Chrome or Edge on a computer).
+If it doesn't connect, hold the board's BOOT button while it starts.</p>
+<esp-web-install-button manifest="manifest.json"></esp-web-install-button>
+</div>
+
+<div class="card">
+<h2>Wiring</h2>
+<table><tr><td>SGP40 VIN</td><td>3V3</td></tr><tr><td>SGP40 GND</td><td>GND</td></tr>
+<tr><td>SGP40 SDA</td><td>GPIO 21</td></tr><tr><td>SGP40 SCL</td><td>GPIO 22</td></tr></table>
+</div>
+
+<div class="card">
+<h2>First start</h2>
+<ol>
+<li>The blue LED stays on: join the <b>VOC-Meter-Setup</b> Wi-Fi on your phone and pick your network.</li>
+<li>Open <code>http://voc-meter.local</code> (or the board's IP from your router) to see the readings.</li>
+<li>Leave it on for an hour to warm up.</li>
+<li>With nothing printing and the room aired out, press <b>Set clean air</b> on the page, or hold BOOT for 3 seconds. It averages 10 minutes.</li>
+</ol>
+<p class="grey">Blue LED: off = fine, slow blink = elevated, fast blink = high, double blink = calibrating, flicker = sensor not found.
+Hold BOOT for 10 seconds to forget the saved Wi-Fi.</p>
+</div>
+</main></body></html>
