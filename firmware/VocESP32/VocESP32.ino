@@ -77,11 +77,12 @@ struct Meter {
   // alert levels (x clean air)
   float yellow = 2.0f, red = 4.0f;
 
-  // graph
-  float histR[HIST_N];
+  // graph: raw readings are kept, so the whole graph redraws in "x clean air"
+  // as soon as a baseline exists (even for readings taken before it)
+  float histS[HIST_N];
   int16_t histI[HIST_N];
   int histN = 0, histHead = 0;
-  double accR = 0, accI = 0;
+  double accS = 0, accI = 0;
   int accN = 0;
 
   // automatic baseline: cleanest 10-minute stretch in the last week
@@ -195,14 +196,14 @@ void sampleSensor() {
   }
 
   // graph: 30 s averages
-  m.accR += m.haveBase ? m.ratio : 0;
+  m.accS += raw;
   m.accI += m.index;
   if (++m.accN >= HIST_STEP_S) {
-    m.histR[m.histHead] = m.haveBase ? (float)(m.accR / m.accN) : 0;
+    m.histS[m.histHead] = (float)(m.accS / m.accN);
     m.histI[m.histHead] = (int16_t)(m.accI / m.accN);
     m.histHead = (m.histHead + 1) % HIST_N;
     if (m.histN < HIST_N) m.histN++;
-    m.accR = m.accI = 0;
+    m.accS = m.accI = 0;
     m.accN = 0;
   }
 }
@@ -277,7 +278,7 @@ void apiVoc() {
     JsonArray i = d["histI"].to<JsonArray>();
     for (int n = 0; n < m.histN; n++) {
       int k = (m.histHead - m.histN + n + HIST_N) % HIST_N;
-      r.add(roundf(m.histR[k] * 100) / 100);
+      r.add(m.haveBase ? roundf(ratioFor(m.histS[k]) * 100) / 100 : 0);
       i.add(m.histI[k]);
     }
   }
